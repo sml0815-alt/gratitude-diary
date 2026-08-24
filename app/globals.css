@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* PRD 5번 "디자인 느낌과 색상"에서 정한 값들 */
+:root {
+  color-scheme: light;
+
+  --background: #fdfbf7; /* 따뜻한 크림색 배경 */
+  --foreground: #3f3a34; /* 짙은 회갈색 본문 글자 */
+  --accent: #5b8c6e; /* 차분한 초록 포인트 */
+  --accent-hover: #4a7459;
+
+  /* 위 세 색을 보조하는 값들 */
+  --muted: #8a8177; /* 날짜, 남은 글자 수 같은 보조 글자 */
+  --line: #e6e0d4; /* 옅은 경계선 */
+  --disabled-bg: #ded8cc;
+  --disabled-text: #a39b8f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-disabled-bg: var(--disabled-bg);
+  --color-disabled-text: var(--disabled-text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* 다크모드 전환은 PRD 6번 비범위에 해당하므로,
+   기기 설정과 무관하게 항상 크림색 화면으로 고정한다. */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), "Pretendard", "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+}
